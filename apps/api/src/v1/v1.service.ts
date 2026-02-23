@@ -833,11 +833,15 @@ export class V1Service {
             }
 
             if (item.aguiEvents) {
+              // Use realMessageId from this item, or fall back to currentMessageId
+              // from a previous item. This ensures events are consistently mapped
+              // even when responseMessageDto.id is empty/undefined for early items.
+              const effectiveMessageId = realMessageId || currentMessageId;
               for (const event of item.aguiEvents) {
                 // Transform temp IDs to real DB IDs
                 const transformedEvent = transformEventMessageIds(
                   event,
-                  realMessageId,
+                  effectiveMessageId,
                   messageIdMapping,
                 );
 

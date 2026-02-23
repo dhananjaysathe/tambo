@@ -917,8 +917,8 @@ function handleTextMessageEnd(
   const activeMessageId = threadState.streaming.messageId;
 
   if (activeMessageId && event.messageId !== activeMessageId) {
-    throw new Error(
-      `TEXT_MESSAGE_END messageId mismatch (thread ${threadState.thread.id}): expected ${activeMessageId}, got ${event.messageId}`,
+    console.warn(
+      `TEXT_MESSAGE_END messageId mismatch (thread ${threadState.thread.id}): expected ${activeMessageId}, got ${event.messageId}. Treating as same message (temp→real ID mapping).`,
     );
   }
 

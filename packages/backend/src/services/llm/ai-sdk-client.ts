@@ -350,6 +350,11 @@ export class AISdkClient implements LLMClient {
       }
     }
 
+    // Pass custom base URL for any provider that supports it
+    if (this.baseURL && providerKey !== "openai-compatible") {
+      config.baseURL = this.baseURL;
+    }
+
     // Create the configured provider instance
     const providerFactory = PROVIDER_FACTORIES[providerKey];
     const configuredProvider = providerFactory(config);
